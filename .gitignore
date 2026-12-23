@@ -1,0 +1,3 @@
+# Settings and keys that must stay private
+.secret
+config.json
