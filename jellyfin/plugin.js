@@ -404,11 +404,13 @@ async function stream(type, id, { config, link }) {
     const parts = partsOf(book.files, link);
     if (!parts.length) return null;
     const narrators = narratorsOf(book.item);
+    const chapters = book.files.length === 1 ? chaptersOf(book.item, parts[0].id) : [];
     return {
       options: [{
         id: book.id,
         label: narrators.length ? `Read by ${narrators.join(', ')}` : book.title,
         parts,
+        ...(chapters.length ? { chapters } : {}),
       }],
     };
   }

@@ -11,7 +11,7 @@ Your settings are encrypted inside the link, with a key kept in `.secret`. Anyon
 
 For your own use you can instead copy `config.example.json` to `config.json` and add `http://127.0.0.1:7001/manifest.json`. That plain link is only offered while the plugin listens on this computer.
 
-The plugin listens on port 7001 so it can run beside LibriVox live on 7000. Covers and audio are fetched through the plugin, so Loretone never needs the token.
+The plugin listens on port 7001 so it can run beside LibriVox live on 7000. Covers and audio are fetched through the plugin, so Loretone never needs the token. A book kept as one file still lists the chapters Audiobookshelf has for it.
 
 **Hosting it:** set `HOST=0.0.0.0`, `PASSWORD` (asked on the Configure page) and `SECRET`, and put it behind HTTPS. Give the password only to people you trust, because the plugin connects to whatever address they enter.
 

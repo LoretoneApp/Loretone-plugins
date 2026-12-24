@@ -121,6 +121,40 @@ function partsOf(item, link) {
   }).filter((part) => allowedId(part.id));
 }
 
+/** Audiobookshelf chapter starts are seconds from the start of the book. */
+function chaptersOf(item, parts) {
+  const files = filesOf(item);
+  const raw = item.media?.chapters ?? [];
+  if (!raw.length || !parts.length) return [];
+
+  let offset = 0;
+  const spans = [];
+  for (let i = 0; i < files.length && i < parts.length; i++) {
+    const file = files[i];
+    const start = typeof file.startOffset === 'number' ? file.startOffset : offset;
+    const duration = Number(file.duration) || 0;
+    spans.push({ id: parts[i].id, start, end: start + duration, duration });
+    offset = start + duration;
+  }
+
+  return raw.map((chapter, i) => {
+    const at = Number(chapter.start) || 0;
+    const until = Number(chapter.end);
+    const span =
+      spans.find((s) => at + 0.05 >= s.start && (s.duration ? at < s.end : true)) ||
+      [...spans].reverse().find((s) => at >= s.start) ||
+      spans[0];
+    const start = Math.max(0, Math.round(at - span.start));
+    const duration = Number.isFinite(until) && until > at ? Math.round(until - at) : undefined;
+    return {
+      title: String(chapter.title || `Chapter ${i + 1}`),
+      part: span.id,
+      start,
+      ...(duration ? { duration } : {}),
+    };
+  }).filter((chapter) => chapter.part);
+}
+
 async function bookLibraries(config) {
   const data = await getJson(config, '/api/libraries');
   const libraries = (data?.libraries ?? []).filter((lib) => lib.mediaType === 'book');
@@ -221,11 +255,13 @@ async function meta(type, id, { config, link }) {
   const parts = partsOf(item, link);
   if (!parts.length) return null;
   const row = entry(item, link);
+  const chapters = chaptersOf(item, parts);
   return {
     ...row,
     narrators: narratorsOf(item),
     description: item.media?.metadata?.description || undefined,
     parts: parts.map(({ url, ...part }) => part),
+    ...(chapters.length ? { chapters } : {}),
   };
 }
 
@@ -236,11 +272,13 @@ async function stream(type, id, { config, link }) {
   const parts = partsOf(item, link);
   if (!parts.length) return null;
   const narrators = narratorsOf(item);
+  const chapters = chaptersOf(item, parts);
   return {
     options: [{
       id: item.id,
       label: narrators.length ? `Read by ${narrators.join(', ')}` : item.media.metadata.title,
       parts,
+      ...(chapters.length ? { chapters } : {}),
     }],
   };
 }

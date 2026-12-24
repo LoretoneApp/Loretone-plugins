@@ -125,13 +125,17 @@ An audio source should use `options`, which names its own parts, so it needs no 
       "label": "Read by Jane",
       "parts": [
         { "id": "p1", "title": "Chapter 1", "duration": 1800, "url": "https://media.example.com/1.mp3" }
+      ],
+      "chapters": [
+        { "title": "Chapter 1", "part": "p1", "start": 0, "duration": 540 },
+        { "title": "Chapter 2", "part": "p1", "start": 540, "duration": 1260 }
       ]
     }
   ]
 }
 ```
 
-`id`, and each part's `id` and `url`, are required. The `streams` form above is only read for titles in that source's own catalog.
+`id`, and each part's `id` and `url`, are required. The `streams` form above is only read for titles in that source's own catalog. An option may list `chapters` the same way a meta file does: `start` is seconds from the start of that part. Without `chapters`, the app treats each part as a chapter.
 
 ## Ebooks
 
