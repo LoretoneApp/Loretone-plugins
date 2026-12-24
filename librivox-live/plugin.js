@@ -1,6 +1,6 @@
 // Finds LibriVox recordings on archive.org for whichever book is opened.
 // Run:  node librivox-live/plugin.js
-const { serve, slug } = require('../soundible-plugin');
+const { serve, slug } = require('../loretone-plugin');
 
 async function getJson(url) {
   const response = await fetch(url, { signal: AbortSignal.timeout(15000) });

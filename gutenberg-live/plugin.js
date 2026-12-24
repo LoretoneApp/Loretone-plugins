@@ -4,7 +4,7 @@
 //
 // It searches the catalog file Project Gutenberg publishes for programs,
 // fetched once a day, rather than its website.
-const { serve, slug } = require('../soundible-plugin');
+const { serve, slug } = require('../loretone-plugin');
 
 const CATALOG = 'https://www.gutenberg.org/cache/epub/feeds/pg_catalog.csv';
 const classics = [1342, 84, 11, 1661, 2701, 98, 345, 174, 1260, 768, 158, 161,

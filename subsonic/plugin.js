@@ -6,7 +6,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { Readable } = require('node:stream');
-const { serve, slug } = require('../soundible-plugin');
+const { serve, slug } = require('../loretone-plugin');
 
 const PAGE = 80;
 const AUDIO = /\.(mp3|m4a|m4b|flac|ogg|opus)$/i;

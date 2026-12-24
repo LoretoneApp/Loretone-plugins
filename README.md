@@ -31,10 +31,10 @@ The library plugins need your server's address and a key. Each folder's README e
 
 ## Write your own
 
-[`soundible-plugin.js`](soundible-plugin.js) handles the web part, so you only write what your plugin knows:
+[`loretone-plugin.js`](loretone-plugin.js) handles the web part, so you only write what your plugin knows:
 
 ```js
-const { serve } = require('./soundible-plugin');
+const { serve } = require('./loretone-plugin');
 
 serve({
   manifest: { id: 'com.example.mine', name: 'My plugin' },
